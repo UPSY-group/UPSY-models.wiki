@@ -10,13 +10,13 @@ Here is a nice step-by-step guide on how to set up your UFEMISM development envi
     `(echo; echo 'eval "$(/opt/homebrew/bin/brew shellenv)"') >> /Users/Beren017/.zprofile`
     `eval "$(/opt/homebrew/bin/brew shellenv)"`
 5. Use Homebrew from the terminal to install the required external libraries:
-    a. `brew install git`
+    1. `brew install git`
         Git is a version control system. When you write some new code, git stores the changes on a remote server (so you basically have a back-up with a long-term “undo” function). When multiple people work on the same code simultaneously, git helps them detect and resolve conflicts. Git also helps us manage the automated tests for UFEMISM.
-    b. `brew install fortls`
+    2. `brew install fortls`
         fortls (for “Fortran language server”) is what VS Code needs to ‘read’ Fortran code so that it can do highlighting, ‘go to definition’, and all the nice coding support
-    c. `brew install gcc`
+    3. `brew install gcc`
         gcc stands for “GNU Compiler Collection”, the compiler that lets you compile and run your code
-    d. `brew install open-mpi`
+    4. `brew install open-mpi`
         [OpenMPI](https://theghub.org/wiki/OpenMPI) is an implementation of the Message Passing Interface (MPI), which is what UFEMISM uses to be able to run on multiple cores in parallel.
     e. `brew install petsc`
         The Portable, Extensible Toolkit for Scientific Computation (PETSc, pronounced “Petsy”) is a library containing routines for solving matrix equations. Especially when running at high resolutions, up to 90% of UFEMISM’s computation time is eaten up by this module, in order to solve the momentum balance.
