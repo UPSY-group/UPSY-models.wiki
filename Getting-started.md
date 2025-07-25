@@ -30,6 +30,8 @@ Here is a nice step-by-step guide on how to set up your UFEMISM development envi
         CMake is a program that helps you compile large projects like UFEMISM, by automatically creating a Makefile for you.
     10. `brew install ninja`
         Ninja is a small helper tool for CMake to quickly analyse the interdependencies of your source code files.
+    11. `brew install pre-commit`
+        pre-commit is a little helper tool that automatically performs some user-defined tasks when you commit something to a git repo. For UFEMISM, it has been configured (using the file '.pre-commit-config.yaml' in the UFEMISM2.0 repo) to automatically update the submodules (UPSY, LADDIE, data).
 6) Download & install the [GitHub](https://theghub.org/wiki/GitHub) Desktop Client (https://github.com/apps/desktop)
     This is a nice GUI for Git, allowing you to quickly see your uncommitted changes to the repository.
     Use the [GitHub](https://theghub.org/wiki/GitHub) Desktop Client to clone the UFEMISM git repository
