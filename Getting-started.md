@@ -1,10 +1,10 @@
-Here is a nice step-by-step guide on how to set up your UFEMISM development environment on your local machine. This includes some development tools for coding; if you’d rather use your own, feel free to do so.
+Here is a nice step-by-step guide on how to set up your UPSY development environment on your local machine. This includes some development tools for coding; if you’d rather use your own, feel free to do so.
 
 1. Download & install VS Code (https://code.visualstudio.com/)
     This will be your coding tool, allowing you to navigate through and edit the source code files.
 2. Open VS Code, go to the Extensions tab, and install the Modern Fortran extension. Once it has finished, restart VS Code to make sure the extension is activated. This helps you to easily navigate through the source code (particularly the “Go to definition” option is a life-saver!).
 3. Download & install Homebrew (https://brew.sh/)
-    This is a library manager that will help you to quickly and easily install all the external libraries that UFEMISM depends on.
+    This is a library manager that will help you to quickly and easily install all the external libraries that UPSY depends on.
     For me, the last few lines of output from the homebrew installer gave some additional instructions to follow, probably you’ll need to do the same:
 4. Run these two commands in your terminal to add Homebrew to your PATH:
     `(echo; echo 'eval "$(/opt/homebrew/bin/brew shellenv)"') >> /Users/Beren017/.zprofile`
@@ -32,7 +32,7 @@ Here is a nice step-by-step guide on how to set up your UFEMISM development envi
         Ninja is a small helper tool for CMake to quickly analyse the interdependencies of your source code files.
     11. `brew install pre-commit`
         pre-commit is a little helper tool that automatically performs some user-defined tasks when you commit something to a git repo. For UFEMISM, it has been configured (using the file '.pre-commit-config.yaml' in the UFEMISM2.0 repo) to automatically update the submodules (UPSY, LADDIE, data).
-6) In your terminal, go to the UFEMISM2.0 directory, and run `pre-commit install` to configure pre-commit for UFEMISM.
+6) In your terminal, go to the UPSY-models directory, and run `pre-commit install` to configure pre-commit for UPSY.
 7) Download & install the [GitHub](https://theghub.org/wiki/GitHub) Desktop Client (https://github.com/apps/desktop)
     This is a nice GUI for Git, allowing you to quickly see your uncommitted changes to the repository.
     Use the [GitHub](https://theghub.org/wiki/GitHub) Desktop Client to clone the UFEMISM git repository
