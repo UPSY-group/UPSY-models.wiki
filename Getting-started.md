@@ -11,28 +11,28 @@ Here is a nice step-by-step guide on how to set up your UPSY development environ
     `eval "$(/opt/homebrew/bin/brew shellenv)"`
 5. Use Homebrew from the terminal to install the required external libraries:
     1. `brew install git`
-        Git is a version control system. When you write some new code, git stores the changes on a remote server (so you basically have a back-up with a long-term “undo” function). When multiple people work on the same code simultaneously, git helps them detect and resolve conflicts. Git also helps us manage the automated tests for UFEMISM.
+        Git is a version control system. When you write some new code, git stores the changes on a remote server (so you basically have a back-up with a long-term “undo” function). When multiple people work on the same code simultaneously, git helps them detect and resolve conflicts. Git also helps us manage the automated tests for UPSY.
     2. `brew install fortls`
         fortls (for “Fortran language server”) is what VS Code needs to ‘read’ Fortran code so that it can do highlighting, ‘go to definition’, and all the nice coding support
     3. `brew install gcc`
         gcc stands for “GNU Compiler Collection”, the compiler that lets you compile and run your code
     4. `brew install open-mpi`
-        [OpenMPI](https://theghub.org/wiki/OpenMPI) is an implementation of the Message Passing Interface (MPI), which is what UFEMISM uses to be able to run on multiple cores in parallel.
+        [OpenMPI](https://theghub.org/wiki/OpenMPI) is an implementation of the Message Passing Interface (MPI), which is what UPSY uses to be able to run on multiple cores in parallel.
     5. `brew install petsc`
-        The Portable, Extensible Toolkit for Scientific Computation (PETSc, pronounced “Petsy”) is a library containing routines for solving matrix equations. Especially when running at high resolutions, up to 90% of UFEMISM’s computation time is eaten up by this module, in order to solve the momentum balance.
+        The Portable, Extensible Toolkit for Scientific Computation (PETSc, pronounced “Petsy”) is a library containing routines for solving matrix equations.
     6. `brew install netcdf`
-        [NetCDF](https://theghub.org/wiki/NetCDF) is the binary file format used for in- and output files by most geoscientific models, including UFEMISM.
+        [NetCDF](https://theghub.org/wiki/NetCDF) is the binary file format used for in- and output files by most geoscientific models, including UPSY.
     7. `brew install netcdf-fortran`
         The Fortran interface for [NetCDF](https://theghub.org/wiki/NetCDF) has to be installed separately.
     8. `brew install ncview`
         ncview is a really useful tool for visually inspecting netcdf files. Note that it cannot handle mesh files, but it works just fine for the grid output! 
     9. `brew install cmake`
-        CMake is a program that helps you compile large projects like UFEMISM, by automatically creating a Makefile for you.
+        CMake is a program that helps you compile large projects like UPSY, by automatically creating a Makefile for you.
     10. `brew install ninja`
         Ninja is a small helper tool for CMake to quickly analyse the interdependencies of your source code files.
     11. `brew install pre-commit`
-        pre-commit is a little helper tool that automatically performs some user-defined tasks when you commit something to a git repo. For UFEMISM, it has been configured (using the file '.pre-commit-config.yaml' in the UFEMISM2.0 repo) to automatically update the submodules (UPSY, LADDIE, data).
+        pre-commit is a little helper tool that automatically performs some user-defined tasks when you commit something to a git repo. For UPSY, it has been configured (using the file '.pre-commit-config.yaml' in the UPSY-models repo) to automatically update the submodules (currently, just UPSY-group/data, which contains datasets like BedMachine and ERA5, to be used as input files for UFEMISM and LADDIE).
 6) In your terminal, go to the UPSY-models directory, and run `pre-commit install` to configure pre-commit for UPSY.
 7) Download & install the [GitHub](https://theghub.org/wiki/GitHub) Desktop Client (https://github.com/apps/desktop)
     This is a nice GUI for Git, allowing you to quickly see your uncommitted changes to the repository.
-    Use the [GitHub](https://theghub.org/wiki/GitHub) Desktop Client to clone the UFEMISM git repository
+    Use the [GitHub](https://theghub.org/wiki/GitHub) Desktop Client to clone the UPSY-models git repository
