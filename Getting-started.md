@@ -35,4 +35,5 @@ Here is a nice step-by-step guide on how to set up your UPSY development environ
 6) In your terminal, go to the UPSY-models directory, and run `pre-commit install` to configure pre-commit for UPSY.
 7) Download & install the [GitHub](https://theghub.org/wiki/GitHub) Desktop Client (https://github.com/apps/desktop)
     This is a nice GUI for Git, allowing you to quickly see your uncommitted changes to the repository.
-    Use the [GitHub](https://theghub.org/wiki/GitHub) Desktop Client to clone the UPSY-models git repository
+8) Create a fork of the UPSY-models repository on your own GitHub account. This will be the copy of the model that you can edit, and from which you can submit pull requests to the main repo.
+9) Use the [GitHub](https://theghub.org/wiki/GitHub) Desktop Client to clone your fork of UPSY-models on your local machine.
