@@ -86,7 +86,7 @@ Lastly, the edge-based lists:
 
 Rules:
 
-* **EV**: the first two entries are the two vertices spanning the edge; the third and fourth entries are the vertices lying to the left and right of the edge. If and only if the edge lies on the domain border, one of these vertices does not exist, and a zero is listed instead.
+* **EV**: the first two entries are the two vertices spanning the edge, with no rule for which one comes first; the third and fourth entries are the vertices lying to the left and right of the edge. If and only if the edge lies on the domain border, one of these vertices does not exist, and a zero is listed instead.
 * **ETri**: the triangles lying to the left and right of the edge (i.e. being spanned by **EV**(1,2,3) and **EV**(1,4,2), respectively); here too, a zero is listed if and only if the edge is a border edge and one of the triangles does not exist.
 
 ## Example
@@ -136,31 +136,31 @@ The triangle-based connectivity lists are:
 
 Lastly, the edge-based connectivity lists are:
 
-| ei | EV |
-| --- | --- |
-|  1 | 7,2,9,0 |
-|  2 | 3,5,13,10 |
-|  3 | 6,9,2,5 |
-|  4 | 6,8,12,2 |
-|  5 | 
-|  6 | 
-|  7 | 
-|  8 | 
-|  9 | 
-| 10 | 
-| 11 | 
-| 12 | 
-| 13 | 
-| 14 | 
-| 15 | 
-| 16 | 
-| 17 | 
-| 18 | 
-| 19 | 
-| 20 | 
-| 21 | 
-| 22 | 
-| 23 | 
-| 24 | 
-| 25 | 
-| 26 | 
+| ei | EV | ETri |
+| --- | --- | --- |
+|  1 | 7,2,9,0 | 2,0 |
+|  2 | 3,5,13,10 | 14,13 |
+|  3 | 6,9,2,5 | 11,8 |
+|  4 | 6,8,12,2 | 6,5 |
+|  5 | 5,11,13,6 | 4,9 |
+|  6 | 7,1,0,9 | 0,7 |
+|  7 | 12,4,6,0 | 3,0 |
+|  8 | 9,5,10,6 | 1,8 |
+|  9 | 3,10,5,0 | 13,0 |
+| 10 | 4,6,12,11 | 3,10 |
+| 11 | 13,11,0,5 | 0,4 |
+| 12 | 2,8,6,0 | 5,0 |
+| 13 | 1,10,0,9 | 0,12 |
+| 14 | 6,11,5,4 | 9,10 |
+| 15 | 6,5,9,11 | 8,9 |
+| 16 | 8,12,6,0 | 6,0 |
+| 17 | 9,2,6,7 | 11,2 |
+| 18 | 12,6,8,4 | 6,3 |
+| 19 | 7,9,1,2 | 7,2 |
+| 20 | 6,2,8,9 | 5,11 |
+| 21 | 9,10,1,5 | 12,1 |
+| 22 | 11,4,0,6 | 0,10 |
+| 23 | 5,10,9,3 | 1,13 |
+| 24 | 5,13,3,11 | 14,4 |
+| 25 | 3,13,0,5 | 0,14 |
+| 26 | 1,9,10,7 | 12,7 |
