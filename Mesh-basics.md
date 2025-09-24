@@ -99,7 +99,7 @@ A simple demo mesh. The 13 vertices are numbered in black, the 14 triangles in r
 
 The vertex-based connectivity lists for this mesh are:
 
-| vi | nC | C(1:nC) | niTri | iTri | VE |
+| vi | nC | C(1:nC) | niTri | iTri(1:niTri) | VE(1:nC) |
 | --- | --- | --- | --- | --- | --- |
 |  1 | 3 | 7,9,10 | 2 | 7,12 | 6,26,13 |
 |  2 | 4 | 8,6,9,7 | 3 | 5,11,2 | 12,20,17,1 |
