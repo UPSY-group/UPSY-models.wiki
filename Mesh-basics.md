@@ -4,7 +4,7 @@ The core of UPSY is the unstructured triangular grid (the _mesh_). UPSY has its 
 
 To get everyone on the same page, let's briefly review some basic concepts in mesh geometry. Consider the following simple mesh:
 
-[[https://github.com/UPSY-group/UPSY-models/blob/main/wiki/images/Fig_dummy_mesh_01.png|alt=The five-vertex dummy mesh]]
+[[https://github.com/UPSY-group/UPSY-models/blob/main/wiki/images/Fig_dummy_mesh_01.png|alt=A five-vertex dummy mesh]]
 
 This _mesh_ consist of five _vertices_, spanning eight _edges_ and four _triangles_. Four of the five vertices are _border vertices_, lying on the border between the mesh interior and exterior; similarly, four of the eight edges are _border edges_, and all four triangles are _border triangles_.
 
@@ -15,12 +15,15 @@ For a given collection of points in $\mathbb{R}^{2}$, a _triangulation_ is a way
 For a given collection of points in $\mathbb{R}^{2}$, each point lies inside a region of $\mathbb{R}^{2}$ that is closer to that point than to any other point. This region is called the _[Voronoi cell](https://en.wikipedia.org/wiki/Voronoi_diagram)_ belonging to that point. The Delaunay triangulation is the triangulation where a point is connected to another point if and only if their Voronoi cells share a boundary.
 
 [[https://github.com/UPSY-group/UPSY-models/blob/main/wiki/images/Fig_Voronoi_Delaunay_demo_01.png|alt=A collection of points in R2]]
+
 A collection of points in $\mathbb{R}^{2}$.
 
 [[https://github.com/UPSY-group/UPSY-models/blob/main/wiki/images/Fig_Voronoi_Delaunay_demo_02.png|alt=The Voronoi cells of the points]]
+
 The Voronoi cells of the points.
 
 [[https://github.com/UPSY-group/UPSY-models/blob/main/wiki/images/Fig_Voronoi_Delaunay_demo_03.png|alt=The Delaunay triangulation]]
+
 The Delaunay triangulation.
 
 Some useful properties of the Delaunay triangulation, the proof of which we will leave to any particularly enthusiastic reader, are that:
@@ -30,9 +33,11 @@ Some useful properties of the Delaunay triangulation, the proof of which we will
 Any triangulation of a set of points can be changed into any other triangulation (including the Delaunay triangulation) by iteratively "flipping" pairs of adjacent triangles. To find the Delaunay triangulation, one must iteratively check if any pair of adjacent triangles violates the _local Delaunay criterion_, which states that the circumcircle of each of the two triangles should not include the fourth point.
 
 [[https://github.com/UPSY-group/UPSY-models/blob/main/wiki/images/Fig_Delaunay_flip_01.png|alt=A pair of triangles that violates the local Delaunay criterion]]
+
 A pair of triangles that violates the local Delaunay criterion.
 
 [[https://github.com/UPSY-group/UPSY-models/blob/main/wiki/images/Fig_Delaunay_flip_02.png|alt=A pair of triangles that satisfies the local Delaunay criterion]]
+
 The triangles have been "flipped", and now satisfy the local Delaunay criterion.
 
 The _global Delaunay criterion_ states that all pairs of adjacent triangles in the triangulation satisfy the local Delaunay criterion.
@@ -89,9 +94,10 @@ Rules:
 Consider the following simple mesh:
 
 [[https://github.com/UPSY-group/UPSY-models/blob/main/wiki/images/Fig_demo_mesh_01.png|alt=A simple demo mesh]]
+
 A simple demo mesh. The 13 vertices are numbered in black, the 14 triangles in red, and the 26 edges in green.
 
-The vertex-based lists for this mesh are:
+The vertex-based connectivity lists for this mesh are:
 
 | vi | nC | C(1:nC) | niTri | iTri | VE |
 | --- | --- | --- | --- | --- | --- |
@@ -108,3 +114,53 @@ The vertex-based lists for this mesh are:
 | 11 | 4 | 13,5,6,4 | 3 | 4,9,10 | 11,5,14,22 |
 | 12 | 3 | 4,6,8 | 2 | 3,6 | 7,18,16 |
 | 13 | 3 | 3,5,11 | 2 | 14,4 | 25,24,11 |
+
+The triangle-based connectivity lists are:
+
+| ti | Tri | TriC | TriE |
+| --- | --- | --- | --- |
+|  1 | 9,5,10 | 13,12,8 | 23,21,8 |
+|  2 | 7,2,9 | 11,7,0 | 17,19,1 |
+|  3 | 6,12,4 | 0,10,6 | 7,10,18 |
+|  4 | 13,5,11 | 9,0,14 | 5,11,24 |
+|  5 | 6,2,8 | 0,6,11 | 12,4,20 |
+|  6 | 12,6,8 | 5,0,3 | 4,16,18 |
+|  7 | 9,1,7 | 0,2,12 | 6,19,26 |
+|  8 | 5,9,6 | 11,9,1 | 3,15,8 |
+|  9 | 6,11,5 | 4,8,10 | 5,15,14 |
+| 10 | 6,4,11 | 0,9,3 | 22,14,10 |
+| 11 | 9,2,6 | 5,8,2 | 20,3,17 |
+| 12 | 9,10,1 | 0,7,1 | 13,26,21 |
+| 13 | 3,10,5 | 1,14,0 | 23,2,9 |
+| 14 | 13,3,5 | 13,4,0 | 2,24,25 |
+
+Lastly, the edge-based connectivity lists are:
+
+| ei | EV |
+| --- | --- |
+|  1 | 7,2,9,0 |
+|  2 | 3,5,13,10 |
+|  3 | 6,9,2,5 |
+|  4 | 6,8,12,2 |
+|  5 | 
+|  6 | 
+|  7 | 
+|  8 | 
+|  9 | 
+| 10 | 
+| 11 | 
+| 12 | 
+| 13 | 
+| 14 | 
+| 15 | 
+| 16 | 
+| 17 | 
+| 18 | 
+| 19 | 
+| 20 | 
+| 21 | 
+| 22 | 
+| 23 | 
+| 24 | 
+| 25 | 
+| 26 | 
