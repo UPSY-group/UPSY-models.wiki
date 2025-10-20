@@ -1,7 +1,7 @@
-Welcome to the UFEMISM2.0 wiki!
+Welcome to the UPSY wiki for UFEMISM2.0 and LADDIE2.0!
 
 The overwhelming amount of info on this wiki currently consists of:
 
-[[Getting started as a UFEMISM developer/user|Getting-started]]
+[[Getting started as a user/developer|Getting-started]]
 
 
