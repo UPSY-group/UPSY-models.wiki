@@ -1,3 +1,5 @@
+If you're just interested in using UFEMISM or LADDIE, have a look here: [Getting started as a user](Getting-started-user)
+
 Here is a nice step-by-step guide on how to set up your UPSY development environment on your local machine. This includes some development tools for coding; if you’d rather use your own, feel free to do so.
 
 1. Download & install VS Code (https://code.visualstudio.com/)
