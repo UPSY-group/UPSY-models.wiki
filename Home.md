@@ -6,4 +6,6 @@ The overwhelming amount of info on this wiki currently consists of:
 
 [[Overview of GitHub workflows|GitHub-workflows]]
 
+[[Abstract models in UPSY and UFEMISM|Abstract-models]]
+
 
