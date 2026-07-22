@@ -4,4 +4,6 @@ The overwhelming amount of info on this wiki currently consists of:
 
 [[Getting started as a user/developer|Getting-started]]
 
+[[Overview of GitHub workflows|GitHub-workflows]]
+
 
