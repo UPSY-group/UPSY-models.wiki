@@ -6,10 +6,10 @@ This page gives a brief overview of the four main [CI workflows](https://docs.gi
 
 | Workflow | File | Triggers | Content | Run time |
 | --- | --- | --- | --- | --- |
-| UPSY_test_suite | `.github/workflows/UPSY_test_suite.yml` | PRs to `main` that touch `src/UPSY/**`; manual dispatch | compiling on different platforms, unit tests, component tests | ~20 minutes |
-| UFEMISM_test_suite | `.github/workflows/UFE_test_suite.yml` | PRs to `main` that touch `src/UFEMISM/**`; manual dispatch | compiling on different platforms, unit tests, small integrated tests | ~15 minutes |
-| LADDIE_test_suite | `.github/workflows/LADDIE_test_suite.yml` | PRs to `main` that touch `src/LADDIE/**`; manual dispatch | compiling, unit tests, small integrated tests | ~30 minutes |
-| UFEMISM_weekly_benchmarks | `.github/workflows/UFE_weekly_benchmarks.yml` | Weekly cron schedule; manual dispatch | Full UFEMISM integrated tests, publishes analysis figures to GitHub Pages | ~1 hour |
+| [UPSY test suite](https://github.com/UPSY-group/UPSY-models/actions/workflows/UPSY_test_suite.yml)  | `.github/workflows/UPSY_test_suite.yml` | PRs to `main` that touch `src/UPSY/**`; manual dispatch | compiling on different platforms, unit tests, component tests | ~20 minutes |
+| [UFEMISM test suite](https://github.com/UPSY-group/UPSY-models/actions/workflows/UFE_test_suite.yml) | `.github/workflows/UFE_test_suite.yml` | PRs to `main` that touch `src/UFEMISM/**`; manual dispatch | compiling on different platforms, unit tests, small integrated tests | ~15 minutes |
+| [LADDIE test suite](https://github.com/UPSY-group/UPSY-models/actions/workflows/LADDIE_test_suite.yml) | `.github/workflows/LADDIE_test_suite.yml` | PRs to `main` that touch `src/LADDIE/**`; manual dispatch | compiling, unit tests, small integrated tests | ~30 minutes |
+| [UFEMISM weekly benchmarks](https://github.com/UPSY-group/UPSY-models/actions/workflows/UFE_weekly_benchmarks.yml) | `.github/workflows/UFE_weekly_benchmarks.yml` | Weekly cron schedule; manual dispatch | Full UFEMISM integrated tests, publishes analysis figures to [GitHub Pages](https://upsy-group.github.io/UPSY-models/) | ~1 hour |
 
 ## Workflow summaries
 
@@ -23,11 +23,11 @@ The UFEMISM test suite performs the same role for UFEMISM-specific changes. Curr
 
 ### LADDIE_test_suite
 
-The LADDIE suite is currently not functional.
+The LADDIE test suite is currently not functional.
 
 ### UFEMISM_weekly_benchmarks
 
-The weekly benchmarks workflow is designed for broader, longer-running performance/science checks rather than per-PR validation. It runs a set of full UFEMISM integrated benchmark cases on a schedule, then combines outputs into a small results site and deploys it (or publishes an artifact in preview mode). This provides regular, comparable benchmark snapshots over time.
+The UFEMISM weekly benchmarks run the full versions of the integrated tests from the UFEMISM test suite. These include several benchmark experiments for ice-sheet models (e.g. ISMIP-HOM, MISMIP, MISMIP+), and a complete Antarctic initialisation experiment (at a low resolution). The results are not verified automatically; instead, the results are plotted, and the resulting figures are published on the [GitHub Pages](https://upsy-group.github.io/UPSY-models/) for visual inspection.
 
 ## Info for developers
 
