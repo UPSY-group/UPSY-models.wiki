@@ -37,22 +37,22 @@ The following diagram shows how these layers build on top of each other:
 
 ```mermaid
 flowchart TB
-	A[atype_model<br/>UPSY base class<br/>metadata, mesh, field registry,<br/>field management, restart I/O] --> B[atype_demo_model_data<br/>shared demo-model data<br/>H, u_3D, v_3D, mask_ice, T2m]
-	B --> C[atype_demo_model<br/>shared demo-model behaviour<br/>allocate_demo_model<br/>deallocate_demo_model<br/>initialise_demo_model<br/>run_demo_model<br/>remap_demo_model]
-	C --> D[type_demo_model_a<br/>concrete implementation A<br/>adds till_friction_angle]
-	C --> E[type_demo_model_b<br/>concrete implementation B<br/>adds beta_sq]
+	A["atype_model<br/>UPSY base class<br/>metadata, mesh, field registry,<br/>field management, restart I/O"] --> B["atype_demo_model_data<br/>shared demo-model data<br/>H, u_3D, v_3D, mask_ice, T2m"]
+	B --> C["atype_demo_model<br/>shared demo-model behaviour<br/>allocate_demo_model<br/>deallocate_demo_model<br/>initialise_demo_model<br/>run_demo_model<br/>remap_demo_model"]
+	C --> D["type_demo_model_a<br/>concrete implementation A<br/>adds till_friction_angle"]
+	C --> E["type_demo_model_b<br/>concrete implementation B<br/>adds beta_sq"]
 
-	F[Caller code] --> C
-	G[create_demo_model factory] --> D
+	F["Caller code"] --> C
+	G["create_demo_model factory"] --> D
 	G --> E
-	G --> H[class(atype_demo_model)<br/>polymorphic handle]
+	G --> H["class(atype_demo_model)<br/>polymorphic handle"]
 	H --> C
 
-	I[UFEMISM component families] --> J[atype_ocean_model_data]
-	I --> K[atype_ice_geometry_model_data]
-	I --> L[atype_SMB_model_data]
-	I --> M[atype_calving_model_data]
-	I --> N[atype_climate_model_data]
+	I["UFEMISM component families"] --> J["atype_ocean_model_data"]
+	I --> K["atype_ice_geometry_model_data"]
+	I --> L["atype_SMB_model_data"]
+	I --> M["atype_calving_model_data"]
+	I --> N["atype_climate_model_data"]
 
 	A --> J
 	A --> K
