@@ -8,4 +8,6 @@ The overwhelming amount of info on this wiki currently consists of:
 
 [[Abstract models in UPSY and UFEMISM|Abstract-models]]
 
+[[Fields class hierarchy and functionality|Fields-class-hierarchy]]
+
 
