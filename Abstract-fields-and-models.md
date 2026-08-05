@@ -1,10 +1,27 @@
 # Abstract models and fields
 
-UPSY uses abstract Fortran classes to define a common interface for model components. The abstract type `atype_model` is the starting point, which stores (a pointer to) the model mesh, keeps track of any fields that are used by the model component, and provides procedures for memory management and model operation. UFEMISM defines extensions of this abstract type to create its various model components: ice dynamics, ocean, climate, SMB, etc. Each model component is defined as an abstract type that contains the variables and functionality that are common to all implementations of that model component. The specific implementations are defined as concrete extensions of the abstract model component type, and contain the variables and functionality that are specific to that implementation. The memory management and model operation routines are defined as deferred procedures in the abstract model component type, ensuring that the API is consistent across the different implementations.
+UPSY uses abstract Fortran classes to define a common interface for models.
+The abstract type `atype_model` is the starting point, which stores (a pointer
+to) the model mesh, keeps track of any fields that are used by the model, and
+provides procedures for memory management and model operation. UFEMISM defines
+extensions of this abstract type to create its various component models: ice
+dynamics, ocean, climate, SMB, etc. Each model is defined as an abstract type
+that contains the variables and functionality that are common to all
+implementations of that model. The specific implementations are defined as
+concrete extensions of the abstract model type, and contain the variables and
+functionality that are specific to that implementation. The memory management
+and model operation routines are defined as deferred procedures in the abstract
+model type, ensuring that the API is consistent across the different
+implementations.
 
 ## Demo model example
 
-An example implementation can be be found in [`src/UPSY/models/demo_model/`](https://github.com/UPSY-group/UPSY-models/tree/main/src/UPSY/models/demo_model). Here, the `demo_model` represents one of UFEMISM's model components (ice dynamics, SMB, climate, etc.), with two implementations, `demo_model_a` and `demo_model_b`, comparable to e.g. the `prescribed` and `IMAU-ITM` SMB models. The class diagram describing these different classes looks like this:
+An example implementation can be be found in
+[`src/UPSY/models/demo_model/`](https://github.com/UPSY-group/UPSY-models/tree/main/src/UPSY/models/demo_model).
+Here, the `demo_model` represents one of UFEMISM's component models (ice
+dynamics, SMB, climate, etc.), with two implementations, `demo_model_a` and
+`demo_model_b`, comparable to e.g. the `prescribed` and `IMAU-ITM` SMB models.
+The class diagram describing these different classes looks like this:
 
 ```mermaid
 classDiagram
@@ -68,23 +85,38 @@ classDiagram
 
 ## Separate abstract classes for variables and procedures
 
-The first thing we notice is that the demo model is separated into the data-only class `atype_demo_model_data`, and the extension `atype_demo_model` which adds the procedures. The reason for this is that most model components require access to variables from other model components in order to run: the SMB model needs data from the climate model, the ice dynamics model needs data from the SMB, BMB, and bed geometry models, etc. Separating the data of a model component into a base class prevents circular dependencies (e.g. when the climate matrix model and the IMAU-ITM SMB model need access to each others data).
+The first thing we notice is that the demo model is separated into the
+data-only class `atype_demo_model_data`, and the extension `atype_demo_model`
+which adds the procedures. The reason for this is that most model require
+access to variables from other model in order to run: the SMB model needs
+data from the climate model, the ice dynamics model needs data from the SMB,
+BMB, and bed geometry models, etc. Separating the data of a model into a
+base class prevents circular dependencies (e.g. when the climate matrix
+model and the IMAU-ITM SMB model need access to each others data).
 
 ## Standard procedures for model memory management and operation
 
-The abstract model component type atype_demo_model defines a few procedures that make up the interface through which the model component should be operated by UFEMISM:
+The abstract demo model type atype_demo_model defines a few procedures that
+make up the interface through which the model should be operated by UFEMISM:
 
-* `allocate`: allocate hybrid distributed/shared memory for all the model's data components on the current model mesh
+* `allocate`: allocate hybrid distributed/shared memory for all the model's
+variables on the current model mesh
 * `deallocate`: free up all the memory
 * `initialise`: set variables to appropriate initial values
-* `run`: perform a single time step or leg of the model component
-* `remap`: remap all the variables of the model component to a new mesh
+* `run`: perform a single time step or leg of the model
+* `remap`: remap all the variables of the model to a new mesh
 
-For most model components, these five procedures are sufficient. For model components that are only meant to group related variables (e.g. the ice_geometrymodel), the run procedure might not be necessary.
+For most models, these five procedures are sufficient. For models that are
+only meant to group related variables (e.g. the ice_geometrymodel), the run
+procedure might not be necessary.
 
 ## Regular and deferred procedures
 
-We notice that atype_demo_model defines the standard procedures as regular procedures, but also defines `deferred`<sup><a href="#fn-deferred">1</a></sup> versions of those procedures, which have their names extended with _demo_model, e.g. `allocate_demo_model`. The user calls the standard procedures in the same manner regardless of which demo model implementation is actually used:
+We notice that atype_demo_model defines the standard procedures as regular
+procedures, but also defines `deferred`<sup><a href="#fn-deferred">1</a></sup>
+versions of those procedures, which have their names extended with _demo_model,
+e.g. `allocate_demo_model`. The user calls the standard procedures in the same
+manner regardless of which demo model implementation is actually used:
 
 ```fortran
 call demo_model%allocate  ( region_name, mesh, nz)
@@ -92,7 +124,11 @@ call demo_model%initialise( H0, till_friction_angle_uniform, beta_sq_uniform)
 call demo_model%run       ( H_new, dH)
 ```
 
-These first call the corresponding routines defined in `atype_model`, which perform the operations that are common to all models. Then they perform the operations that are common to all demo models, and lastly they call the deferred procedures, which contain the things that are specific to each individual demo model implementation, e.g.:
+These first call the corresponding routines defined in `atype_model`, which
+perform the operations that are common to all models. Then they perform the
+operations that are common to all demo models, and lastly they call the
+deferred procedures, which contain the things that are specific to each
+individual demo model implementation, e.g.:
 
 ```fortran
 subroutine demo_model%allocate( self, region_name, mesh, nz)
@@ -113,20 +149,26 @@ The exact argument lists are omitted here for readability; see
 `src/UPSY/models/demo_model/demo_model_basic.f90` for the full calls.
 
 
-<sub id="fn-deferred"><b>1</b> Deferred procedures are a Fortran construct where only the procedure interface (its name, and the names and types of its in/output variables) is defined in the abstract type, while the actual function body is implemented in concrete extensions of that abstract type. This means that atype_demo_model_a and atype_demo_model_b are required by the compiler to contain procedures called allocate_demo_model, deallocate_demo_model, etc., with the exact list of in/output variables defined in the interface.</sub>
+<sub id="fn-deferred"><b>1</b> Deferred procedures are a Fortran construct where
+only the procedure interface (its name, and the names and types of its in/output
+variables) is defined in the abstract type, while the actual function body is
+implemented in concrete extensions of that abstract type. This means that
+atype_demo_model_a and atype_demo_model_b are required by the compiler to contain
+procedures called allocate_demo_model, deallocate_demo_model, etc., with the exact
+list of in/output variables defined in the interface.</sub>
 
 ## Field system in UPSY
 
-The field system is implemented mainly in:
+The fields system is implemented mainly in:
 
 * `src/UPSY/fields`
-* `src/UPSY/models`
 
-The field API is structured in three layers:
+The fields API is structured in two layers:
 
-1. **Field objects** (`atype_field` and concrete field types): metadata + grid/mesh context + data pointer + operations.
-2. **Field registry** (`type_fields_registry`): owns and manages a heterogeneous collection of fields.
-3. **Model base class** (`atype_model`): gives model components a standard interface to create, remap, reallocate, and I/O all their fields.
+1. **Field objects** (`atype_field` and concrete field types): metadata +
+grid/mesh context + data pointer + operations.
+2. **Field registry** (`type_fields_registry`): owns and manages a heterogeneous
+collection of fields, and is in turn owned by `atype_model`.
 
 This extends the abstract-model pattern above: models keep their standard
 `allocate/deallocate/initialise/run/remap` lifecycle, while the field registry
@@ -138,11 +180,6 @@ centralises the repeated per-field operations inside that lifecycle.
 classDiagram
 
   class atype_model {
-    +allocate_model(region_name, mesh)
-    +deallocate_model()
-    +initialise_model()
-    +run_model()
-    +remap_model(mesh_new)
     +create_field(...)
     +reallocate_field(...)
     +remap_field(...)
@@ -152,14 +189,11 @@ classDiagram
   }
 
   class type_fields_registry {
-    +create_field(...)
-    +reallocate_field(...)
-    +remap_field(...)
-    +write_to_netcdf(...)
-    +read_from_netcdf(...)
-    +find(name)
-    +destroy()
-    +items(:): type_field_box
+    -items: array of type_field_box
+  }
+
+  class type_field_box {
+    -p: atype_field
   }
 
   class atype_field {
@@ -168,43 +202,26 @@ classDiagram
     +remap(...)
     +write_to_netcdf(...)
     +read_from_netcdf(...)
-    +set_name/long_name/units/remap_method(...)
-    +set_grid/set_Arakawa_grid/set_pai(...)
-    +name/long_name/units/remap_method()
-    +grid/Arakawa_grid/pai()
-    +print_info()
+    -name/long_name/units/remap_method
+    -grid: type_grid or type_mesh
+    -Arakawa_grid: type_Arakawa_grid
   }
 
   class atype_field_2D
   class atype_field_3D {
-    +set_third_dimension(...)
-    +third_dimension()
+    -third_dimension: type_third_dimension
   }
 
-  class type_field_logical_2D {+d_nih(:)}
-  class type_field_int_2D     {+d_nih(:)}
-  class type_field_dp_2D      {+d_nih(:)}
-  class type_field_logical_3D {+d_nih(:,:)}
-  class type_field_int_3D     {+d_nih(:,:)}
-  class type_field_dp_3D      {+d_nih(:,:)}
-
-  class type_third_dimension {
-    +name
-    +n
-    +val(:)
-    +units
-    +create_dim_and_var_in_netcdf(...)
-    +is_dim_and_var_in_netcdf(...)
-  }
-
-  class type_third_dimension_factory {
-    +ice_zeta(...)
-    +month()
-    +ocean_depth(...)
-  }
+  class type_field_logical_2D {-d_nih(:): logical}
+  class type_field_int_2D     {-d_nih(:): integer}
+  class type_field_dp_2D      {-d_nih(:): real(dp)}
+  class type_field_logical_3D {-d_nih(:,:): logical}
+  class type_field_int_3D     {-d_nih(:,:): integer}
+  class type_field_dp_3D      {-d_nih(:,:): real(dp)}
 
   atype_model *-- type_fields_registry : owns
-  type_fields_registry *-- atype_field : boxed polymorphic items
+  type_fields_registry *-- type_field_box : boxed polymorphic items
+  type_field_box <|-- atype_field
 
   atype_field <|-- atype_field_2D
   atype_field <|-- atype_field_3D
@@ -216,51 +233,36 @@ classDiagram
   atype_field_3D <|-- type_field_logical_3D
   atype_field_3D <|-- type_field_int_3D
   atype_field_3D <|-- type_field_dp_3D
-
-  atype_field_3D *-- type_third_dimension : has
-  type_third_dimension_factory --> type_third_dimension : creates
 ```
 
-### What the field layers do
+### Hierarchy of abstract field classes
 
-#### `atype_field`: common behavior for all field types
-
-Defined in `fields_basic.f90`, this is the abstract base type for all fields.
+`atype_field` is the abstract base type for all fields.
 
 It provides:
 
 * **Metadata**: `name`, `long_name`, `units`, `remap_method`
-* **Spatial context**:
+* **Discretisation**:
   * parent grid/mesh pointer (`type_grid` or `type_mesh`)
   * Arakawa staggering (`a`, `b`, `c`)
   * parallel ownership info (`pai`)
-* **Memory handle**: MPI shared-memory window pointer (`w`)
 * **Core operations**:
-  * equality testing (`operator(==)`)
-  * `reallocate` (change size/layout on a new mesh)
-  * `remap` (interpolate/reproject to a new mesh, where applicable)
+  * `reallocate` (mesh update without memory)
+  * `remap` (mesh update with reprojecting the data, includes reallocating memory)
   * NetCDF write/read
-  * diagnostics (`print_info`, bounds)
 
 #### 2-D and 3-D abstract specialisations
 
-* `atype_field_2D` is a structural split (no extra state).
-* `atype_field_3D` adds one required object: `type_third_dimension`.
-
 This split by rank (2-D versus 3-D), combined with the split by data type
 (logical/integer/dp), exists for a practical Fortran reason: while polymorphic
-declaration can in principle hide the data type of `d_nih` (for example via
+declaration can in principle hide the data type of `d_nih` (via
 `class(*)`), its rank cannot be delegated in the same way for the required
 typed operations. In other words, the implementation still needs explicit
 rank-specific and type-specific field classes.
 
-`type_third_dimension` encapsulates the vertical/extra axis metadata (`name`, `n`, coordinate values, `units`) and can self-validate/create its dimension-variable pair in NetCDF files.
-
-The singleton factory `third_dimension` (from `fields_dimensions.f90`) provides common dimensions:
-
-* `third_dimension%ice_zeta(...)`
-* `third_dimension%month()`
-* `third_dimension%ocean_depth(...)`
+For 3-D fields, `third_dimension` describes whether the third dimension is
+e.g. the scaled vertical coordinate zeta of an englacial variable, the month
+of a monthly climate variable, or the depth of an oceanic varaible.
 
 #### Concrete field classes
 
@@ -270,46 +272,46 @@ There are six concrete classes, split by rank and data type:
 * 3-D: `type_field_logical_3D`, `type_field_int_3D`, `type_field_dp_3D`
 
 Each holds a typed pointer `d_nih` to the actual hybrid shared/distributed memory array.
+Note that this is only a pointer; the actual memory is located in the Fortran basic
+intrinsic type array owned by the model. E.g., for the ice thickness variable of the
+ice geometry model, the memory is located at `ice%Hi`, and the pointer `d_nih` in the
+field object with name 'Hi' is associated with this memory.
 
-### Remapping and reallocation behavior
+### Functionality
 
-#### Reallocation (`reallocate`)
+#### Creation
 
-Implemented for all 2-D/3-D and all data types. It:
+A call to `model%create_field` will:
 
-1. Reallocates the hybrid memory to match the new mesh partition.
-2. Re-associates the field data pointer.
-3. Updates stored grid pointer + parallel array info (`pai`).
+1. Append a new entry to the array of `type_field_box` items in the fields registry at `model%flds_reg`.
+2. Set the field's metadata and discretisation info.
+3. Allocate hybrid distributed/shared memory.
 
-For mesh fields, array bounds depend on Arakawa location:
+#### Remapping/reallocation
 
-* `a` grid -> vertex-owned (`pai_V`)
-* `b` grid -> triangle-owned (`pai_Tri`)
-* `c` grid -> edge-owned (`pai_E`)
+A call to `model%remap_field` will:
 
-#### Remapping (`remap`)
+1. Reallocate the hybrid memory to match the new mesh.
+2. Perform the actual remapping, using the `remapping_method` specified to `create_field`.
+3. Update stored grid pointer + parallel array info.
 
-* Logical and integer fields remap via the same generic route as reallocation.
-* Double-precision (`dp`) fields have dedicated remapping routines:
-  * convert hybrid memory to distributed arrays
-  * call mesh-to-mesh remapping kernels
-  * copy result back to hybrid memory
+Note that a call to `model%remap_field` requires both the name of the field
+(which is used to look up the relevant entry in the fields registry) and the Fortran
+basic intrinsic array. E.g., if you want to remap the ice thickness of your ice-sheet
+model, you must `call ice%remap_field( 'Hi', ice%Hi)`.
 
-If `remap_method == 'reallocate'`, even `dp` fields skip interpolation and only resize/rebind.
+Note that only double-precision fields are actually remapped; for logical and integer
+fields, the interpolation would yield meaningless results anyway, so they are
+simply reallocated.
 
-### NetCDF I/O functionality
+#### NetCDF I/O
 
-Every field can serialize itself with `write_to_netcdf` and `read_from_netcdf`.
+Any field can be written to/read from NetCDF by calling `write_to_netcdf` and `read_from_netcdf`.
 
-Highlights:
+At model level, restart I/O (`write_to_restart_file`, `read_from_restart_file`) simply delegates
+to the field registry after setting up/opening the NetCDF file.
 
-* 3-D fields ensure the third-dimension definition exists and matches.
-* Data are gathered to primary rank for writing, and distributed back on read.
-* Grid-based and mesh-based field layouts are handled via separate dispatch paths.
-
-At model level, restart I/O (`write_to_restart_file`, `read_from_restart_file`) simply delegates to the field registry after setting up/opening the NetCDF file.
-
-### `type_fields_registry`: owning many fields safely
+### The fields registry
 
 The registry is a heterogeneous container (`type_field_box` wrapping `class(atype_field)`) with:
 
@@ -366,13 +368,3 @@ is not a viable design target, because `d_nih` is not a member of
 classes. Keeping arrays on the model and using the registry as a management
 layer gives both: convenient math on model data and centralised/safe field
 operations.
-
-### Practical implications for developers
-
-* You generally do **not** instantiate field classes directly in model code.
-* Use model-level `create_field` so fields are tracked by the registry.
-* Pick `remap_method` intentionally:
-  * interpolation method for conservative/accurate transfer of `dp` fields
-  * `reallocate` for masks/labels or fields that should not be interpolated
-* Always include `name`, `long_name`, and `units` when creating fields; the API enforces this.
-* For 3-D fields, pass a valid `type_third_dimension` descriptor so restart I/O is self-describing and verifiable.
