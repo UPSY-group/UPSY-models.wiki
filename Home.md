@@ -8,6 +8,6 @@ The overwhelming amount of info on this wiki currently consists of:
 
 [[Unstructured mesh basoc|Mesh-basics]]
 
-[[Abstract models and fields|Abstract-fields-and-models]]
+[[Abstract models and fields|Abstract-models-and-fields]]
 
 
