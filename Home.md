@@ -1,4 +1,4 @@
-Welcome to the UPSY wiki for UFEMISM2.0 and LADDIE2.0!
+Welcome to the UPSY wiki!
 
 The overwhelming amount of info on this wiki currently consists of:
 
@@ -6,8 +6,8 @@ The overwhelming amount of info on this wiki currently consists of:
 
 [[Overview of GitHub workflows|GitHub-workflows]]
 
-[[Abstract models in UPSY and UFEMISM|Abstract-models]]
+[[Unstructured mesh basoc|Mesh-basics]]
 
-[[Fields class hierarchy and functionality|Fields-class-hierarchy]]
+[[Abstract models and fields|Abstract-fields-and-models]]
 
 
