@@ -6,7 +6,7 @@ The overwhelming amount of info on this wiki currently consists of:
 
 [[Overview of GitHub workflows|GitHub-workflows]]
 
-[[Unstructured mesh basoc|Mesh-basics]]
+[[Unstructured mesh basics|Mesh-basics]]
 
 [[Abstract models and fields|Abstract-models-and-fields]]
 
