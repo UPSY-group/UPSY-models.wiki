@@ -52,8 +52,8 @@ Here is a step-by-step guide to set up the UFEMISM and LADDIE models on your loc
 2. If succesful, it will show in the terminal where the output files are located. Take a look at them using `ncview`, or another NetCDF file viewer of your choice.
 
 #### UFEMISM:
-1. `mpirun -n 2 UFEMISM_program automated_testing/integrated_tests/realistic/Antarctica/initialisation/Ant_init_20kyr_invBMB_invfric_40km/config.cfg`
-    This will perform a pan-Antarctic spinup with inverted basal mass balance
+1. `mpirun -n 2 UFEMISM_program automated_testing/UFEMISM/integrated_test_Ant_init_small_01/config.cfg`
+    This will run the first few years of a coarse pan-Antarctic spinup simulation.
 2. If succesful, it will show in the terminal where the output files are located. Take a look at them using `ncview`, or another NetCDF file viewer of your choice.
 
 ## Developer
