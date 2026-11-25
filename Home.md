@@ -12,4 +12,4 @@ Welcome to the UPSY wiki!
 
 [[Abstract models and fields|Abstract-models-and-fields]]
 
-[[Conservative remapping|conservative_remapping]]
+[[Conservative remapping|Conservative-remapping]]
