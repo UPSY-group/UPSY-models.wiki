@@ -56,6 +56,17 @@ Here is a step-by-step guide to set up the UFEMISM and LADDIE models on your loc
     This will run the first few years of a coarse pan-Antarctic spinup simulation.
 2. If succesful, it will show in the terminal where the output files are located. Take a look at them using `ncview`, or another NetCDF file viewer of your choice.
 
+### Install the Python tools (optional)
+The UPSY-models repository includes some Python tools to plot model output on its native mesh.
+1. From the UPSY-models directory, with the `upsy` environment active, run `python -m pip install -e . --no-deps --no-build-isolation`
+    This installs the `upsy` Python package in your conda environment. The Python packages it needs for plotting are already part of the environment, so they do not need to be installed separately.
+2. Try out the tools on the output of your test run (replace `rundir` by the path to your output directory):
+    - `upsy-diagnose-run rundir`
+    - `upsy-plot-2dfigure rundir`
+    - `upsy-plot-3dfigure rundir`
+
+    For additional help, try `upsy-plot-2dfigure -h`. You can also load the package in your own Python scripts with `import upsy`.
+
 ## Developer
 
 This section describes the additional steps needed to set up your UPSY development environment. First install the prerequisites, get the code, and set up the conda environment as described in the [User](#user) section. The steps below include some development tools for coding; if you’d rather use your own, feel free to do so.
