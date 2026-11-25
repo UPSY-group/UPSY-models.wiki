@@ -2,7 +2,7 @@ Welcome to the UPSY wiki!
 
 ## User guides
 
-[[Getting started as a user/developer|Getting-started]]
+[[Getting started|Getting-started]]
 
 [[Overview of GitHub workflows|GitHub-workflows]]
 
