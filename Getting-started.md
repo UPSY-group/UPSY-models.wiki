@@ -7,36 +7,17 @@ This page describes how to set up the UPSY models (UFEMISM and LADDIE) on your l
 
 Here is a step-by-step guide to set up the UFEMISM and LADDIE models on your local machine (mac or linux) and do a test run.
 
-**NOTE** we have no general guideline for HPC configurations. The same packages as below are required, though these are usually maintained by HPC support. To load or install required packages, look at the HPC manual or contact the HPC support.
+**NOTE** we have no general guideline for HPC configurations. The same packages as listed below are required, though these are usually maintained by HPC support. To load or install required packages, look at the HPC manual or contact the HPC support. If no conda environment is active, the compile scripts assume that the required packages are provided by the HPC software stack.
 
-### Install dependencies
-1. Download & install [Homebrew](https://brew.sh/)
-    This is a library manager that will help you to quickly and easily install all the external libraries that UPSY depends on.
-    For me, the last few lines of output from the homebrew installer gave some additional instructions to follow, probably you’ll need to do the same (**NOTE**: copy what Homebrew suggests in your terminal, not the example here!):
-2. Run these two commands in your terminal to add Homebrew to your PATH:
-    `(echo; echo 'eval "$(/opt/homebrew/bin/brew shellenv)"') >> /Users/username_XXX/.zprofile`
-    `eval "$(/opt/homebrew/bin/brew shellenv)"`
-3. Use Homebrew from the terminal to install the required external libraries:
-    1. `brew install git`
-        [Git](https://en.wikipedia.org/wiki/Git) is a version control system. When you write some new code, git stores the changes on a remote server (so you basically have a back-up with a long-term “undo” function). When multiple people work on the same code simultaneously, git helps them detect and resolve conflicts. Git also helps us manage the automated tests for UPSY.
-    2. `brew install gcc`
-        gcc stands for “GNU Compiler Collection”, the compiler that lets you compile and run your code
-    3. `brew install open-mpi`
-        OpenMPI is an implementation of the Message Passing Interface ([MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface)), which is what UPSY uses to be able to run on multiple cores in parallel.
-    4. `brew install petsc`
-        The Portable, Extensible Toolkit for Scientific Computation ([PETSc](https://en.wikipedia.org/wiki/Portable,_Extensible_Toolkit_for_Scientific_Computation), pronounced “Petsy”) is a library containing routines for solving matrix equations.
-    5. `brew install netcdf`
-        [NetCDF](https://en.wikipedia.org/wiki/NetCDF) is the binary file format used for in- and output files by most geoscientific models, including UPSY.
-    6. `brew install netcdf-fortran`
-        The Fortran interface for NetCDF has to be installed separately.
-    7. `brew install cmake`
-        [CMake](https://en.wikipedia.org/wiki/CMake) is a program that helps you compile large projects like UPSY, by automatically creating a Makefile for you.
-    8. `brew install ninja`
-        [Ninja](https://en.wikipedia.org/wiki/Ninja_(build_system)) is a small helper tool for CMake to quickly analyse the interdependencies of your source code files.
-    9. `brew install ncview`
-        ncview is a really useful tool for visually inspecting netcdf files. Note that it cannot handle mesh files, but it works just fine for the grid output!
+### Install prerequisites
+1. Install [Git](https://en.wikipedia.org/wiki/Git)
+    Git is a version control system. When you write some new code, git stores the changes on a remote server (so you basically have a back-up with a long-term “undo” function). When multiple people work on the same code simultaneously, git helps them detect and resolve conflicts. Git also helps us manage the automated tests for UPSY.
+    On mac, run `xcode-select --install` (this also installs the Apple command line tools needed for compiling). On linux, use your system's package manager (e.g. `sudo apt-get install git`).
+2. Only on linux: install csh, which is needed to run the compile scripts (e.g. `sudo apt-get install csh`). On mac this is already installed.
+3. Download & install [Miniforge](https://conda-forge.org/download/)
+    This provides conda, a package manager that will install all the external libraries that UPSY depends on. Open a new terminal after the installation has finished, so that the `conda` command is available.
 
-### Get the code and compile the models
+### Get the code
 1. In your terminal, go to the directory where you want to install the models
 2. `git clone https://github.com/UPSY-group/UPSY-models.git`
     Alternatively you can use the [Github Desktop Client](https://github.com/apps/desktop)
@@ -46,7 +27,22 @@ Here is a step-by-step guide to set up the UFEMISM and LADDIE models on your loc
     This is needed only once, to link to an external repository which contains useful data
 5. `git submodule update --recursive --remote`
     Get the external data.
-6. `csh compile_LADDIE.csh perf clean` or `csh compile_UFEMISM.csh perf clean`
+
+### Set up the conda environment
+1. From the UPSY-models directory, run `conda env create -f environment.yml`
+    This creates a conda environment called `upsy`, which contains everything you need to compile and run the models. This is needed only once. If `environment.yml` changes later on, run `conda env update -f environment.yml` to update your environment. The most important packages are:
+    - gfortran: the GNU Fortran compiler, which lets you compile the code
+    - OpenMPI: an implementation of the Message Passing Interface ([MPI](https://en.wikipedia.org/wiki/Message_Passing_Interface)), which is what UPSY uses to be able to run on multiple cores in parallel.
+    - PETSc: the Portable, Extensible Toolkit for Scientific Computation ([PETSc](https://en.wikipedia.org/wiki/Portable,_Extensible_Toolkit_for_Scientific_Computation), pronounced “Petsy”) is a library containing routines for solving matrix equations.
+    - NetCDF and its Fortran interface: [NetCDF](https://en.wikipedia.org/wiki/NetCDF) is the binary file format used for in- and output files by most geoscientific models, including UPSY.
+    - CMake: [CMake](https://en.wikipedia.org/wiki/CMake) is a program that helps you compile large projects like UPSY, by automatically creating the build files for you.
+    - Ninja: [Ninja](https://en.wikipedia.org/wiki/Ninja_(build_system)) is a small helper tool for CMake to quickly analyse the interdependencies of your source code files.
+    - ncview: a really useful tool for visually inspecting netcdf files. Note that it cannot handle mesh files, but it works just fine for the grid output!
+2. `conda activate upsy`
+    Do this in every new terminal, before compiling or running the models. If a different conda environment (e.g. `base`) is active, compiling will fail.
+
+### Compile the models
+1. From the UPSY-models directory, with the `upsy` environment active, run `csh compile_LADDIE.csh perf clean` or `csh compile_UFEMISM.csh perf clean`
    This should compile the required model. When integrating latest model changes, you can try replacing `clean` with `changed` for a faster compilation.
 
 ### Do a test run
@@ -62,18 +58,18 @@ Here is a step-by-step guide to set up the UFEMISM and LADDIE models on your loc
 
 ## Developer
 
-This section describes the additional steps needed to set up your UPSY development environment. First install the dependencies as described in the [User](#user) section. The steps below include some development tools for coding; if you’d rather use your own, feel free to do so.
+This section describes the additional steps needed to set up your UPSY development environment. First install the prerequisites, get the code, and set up the conda environment as described in the [User](#user) section. The steps below include some development tools for coding; if you’d rather use your own, feel free to do so.
 
 ### Install development tools
 1. Download & install [VS Code](https://code.visualstudio.com/)
     This will be your coding tool, allowing you to navigate through and edit the source code files.
 2. Open VS Code, go to the Extensions tab, and install the Modern Fortran extension. Once it has finished, restart VS Code to make sure the extension is activated. This helps you to easily navigate through the source code (particularly the “Go to definition” option is a life-saver!).
-3. Use Homebrew from the terminal to install some additional tools:
-    1. `brew install fortls`
-        fortls (for “Fortran language server”) is what VS Code needs to ‘read’ Fortran code so that it can do highlighting, ‘go to definition’, and all the nice coding support
-    3. `brew install pre-commit`
+3. With the `upsy` environment active (`conda activate upsy`), use conda to install some additional tools:
+    1. `conda install -c conda-forge fortls`
+        fortls (for “Fortran language server”) is what VS Code needs to ‘read’ Fortran code so that it can do highlighting, ‘go to definition’, and all the nice coding support. Since it is installed in the conda environment, VS Code might not find it by itself; if so, run `which fortls` in your terminal, and enter the result in the VS Code setting `fortran.fortls.path`.
+    2. `conda install -c conda-forge pre-commit`
         pre-commit is a little helper tool that automatically performs some user-defined tasks when you commit something to a git repo. For UPSY, it has been configured (using the file '.pre-commit-config.yaml' in the UPSY-models repo) to automatically update the submodules (currently, just UPSY-group/data, which contains datasets like BedMachine and ERA5, to be used as input files for UFEMISM and LADDIE).
-    5.  `pre-commit install`
+    3. `pre-commit install`
         Configure pre-commit for UPSY (be sure to call this from the `UPSY-models` directory)
 4. Download & install the [GitHub Desktop Client](https://github.com/apps/desktop)
     This is a nice GUI for Git, allowing you to quickly see your uncommitted changes to the repository.
