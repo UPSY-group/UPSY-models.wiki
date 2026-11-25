@@ -73,6 +73,7 @@ This section describes the additional steps needed to set up your UPSY developme
         fortls (for “Fortran language server”) is what VS Code needs to ‘read’ Fortran code so that it can do highlighting, ‘go to definition’, and all the nice coding support
     3. `brew install pre-commit`
         pre-commit is a little helper tool that automatically performs some user-defined tasks when you commit something to a git repo. For UPSY, it has been configured (using the file '.pre-commit-config.yaml' in the UPSY-models repo) to automatically update the submodules (currently, just UPSY-group/data, which contains datasets like BedMachine and ERA5, to be used as input files for UFEMISM and LADDIE).
+    5.  `pre-commit install`
+        Configure pre-commit for UPSY (be sure to call this from the `UPSY-models` directory)
 4. Download & install the [GitHub Desktop Client](https://github.com/apps/desktop)
     This is a nice GUI for Git, allowing you to quickly see your uncommitted changes to the repository.
-
